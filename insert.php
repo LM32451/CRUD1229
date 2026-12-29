@@ -1,8 +1,26 @@
 <?php
-//1.讀取資料庫
-    require_once("db.php");
-    // include_once("db.php");
+// 1.讀取資料庫->2.接收傳送直->3.新增到資料庫
 
+//1.讀取資料庫
+// require_once("db.php");
+// include_once("db.php");
+//severname
+//username
+//password
+//$dbname
+
+$server_name = "localhost";//servername
+$user_name = "root";//username
+$pass_word = "";//password
+$db_name = "product_try";//dbname
+
+$connect = new mysqli($server_name, $user_name, $pass_word, $db_name );
+
+
+if(!$connect){
+    die("連接失敗". mysqli_connect_error());
+}
+echo "連接成功"."<br>";
 
 //2.接收傳送值 輸入在這個頁面
     $goods_name = $_POST['goods_name'];
